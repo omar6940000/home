@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prestige Estates - Premium Real Estate Investment & Luxury Properties. Discover exclusive properties and secure your future with confidence.">
+  <meta name="keywords" content="luxury real estate, premium properties, investment, estates, homes">
+  <title>Prestige Estates — Luxury Real Estate & Premium Investments</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- Lottie -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+
+  <!-- Vue 3 -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --dark: #0a0e17;
+      --dark-blue: #0f1729;
+      --navy: #162040;
+      --gold: #c9a84c;
+      --gold-light: #e2c97e;
+      --gold-dark: #a68a3e;
+      --white: #ffffff;
+      --off-white: #f5f0e8;
+      --gray: #8a8f9c;
+      --light-gray: #c5c9d3;
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-elegant: 'Cormorant Garamond', serif;
+    }
+
+    html { scroll-behavior: auto; }
+
+    html.lenis, html.lenis body { height: auto; }
+
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--dark);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== LOADER ===== */
+    #loader {
+      position: fixed; inset: 0; z-index: 10000;
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 24px;
+    }
+    .loader-logo {
+      font-family: var(--font-display); font-size: 2.5rem;
+      color: var(--gold); letter-spacing: 4px; opacity: 0;
+    }
+    .loader-bar-track {
+      width: 200px; height: 2px; background: rgba(255,255,255,0.1);
+      border-radius: 2px; overflow: hidden;
+    }
+    .loader-bar {
+      width: 0%; height: 100%; background: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* ===== CURSOR ===== */
+    .custom-cursor {
+      width: 20px; height: 20px; border: 1.5px solid var(--gold);
+      border-radius: 50%; position: fixed; pointer-events: none;
+      z-index: 9999; transition: transform 0.15s ease, opacity 0.15s ease;
+      mix-blend-mode: difference;
+    }
+    .custom-cursor.hover { transform: scale(2.5); background: rgba(201,168,76,0.1); }
+
+    /* ===== NAV ===== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 20px 60px; display: flex; align-items: center;
+      justify-content: space-between;
+      transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    .navbar.scrolled {
+      background: rgba(10,14,23,0.92); backdrop-filter: blur(20px);
+      padding: 14px 60px; border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .nav-logo {
+      font-family: var(--font-display); font-size: 1.6rem;
+      color: var(--gold); letter-spacing: 3px; text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-logo span { color: var(--white); font-weight: 300; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--light-gray); text-decoration: none; font-size: 0.85rem;
+      font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase;
+      position: relative; transition: color 0.3s ease;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      padding: 10px 28px; border: 1px solid var(--gold);
+      color: var(--gold); font-size: 0.8rem; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      transition: all 0.4s ease; font-family: var(--font-body);
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--dark); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      width: 28px; height: 1.5px; background: var(--gold);
+      transition: all 0.4s ease;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translateY(4.5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translateY(-4.5px); }
+
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(10,14,23,0.98); backdrop-filter: blur(30px);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 32px; opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+    }
+    .mobile-menu.active { opacity: 1; pointer-events: all; }
+    .mobile-menu a {
+      color: var(--white); text-decoration: none; font-family: var(--font-display);
+      font-size: 2rem; letter-spacing: 2px;
+      transition: color 0.3s ease;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; height: 100vh; min-height: 700px;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.35) contrast(1.1);
+      transform: scale(1.1);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,14,23,0.8) 0%, rgba(10,14,23,0.3) 50%, rgba(10,14,23,0.7) 100%);
+      z-index: 1;
+    }
+    .hero-particles {
+      position: absolute; inset: 0; z-index: 2; overflow: hidden;
+    }
+    .particle {
+      position: absolute; width: 2px; height: 2px;
+      background: var(--gold); border-radius: 50%; opacity: 0;
+    }
+    .hero-content {
+      position: relative; z-index: 3; padding: 0 80px;
+      max-width: 900px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 20px; border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 30px; margin-bottom: 28px;
+      font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); opacity: 0;
+    }
+    .hero-badge svg { width: 14px; height: 14px; }
+    .hero-title {
+      font-family: var(--font-display); font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 600; line-height: 1.1; margin-bottom: 24px;
+      color: var(--white);
+    }
+    .hero-title .gold { color: var(--gold); }
+    .hero-title .line { display: block; overflow: hidden; }
+    .hero-title .line-inner { display: block; transform: translateY(110%); }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--light-gray); max-width: 540px;
+      line-height: 1.7; margin-bottom: 40px; opacity: 0; font-weight: 300;
+    }
+    .hero-btns { display: flex; gap: 16px; opacity: 0; }
+    .btn-primary {
+      padding: 16px 40px; background: var(--gold); color: var(--dark);
+      font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase;
+      text-decoration: none; font-weight: 600; font-family: var(--font-body);
+      border: none; cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--gold-light); transform: translateX(-101%);
+      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    .btn-primary:hover::before { transform: translateX(0); }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-secondary {
+      padding: 16px 40px; border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white); font-size: 0.82rem; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      font-family: var(--font-body); background: none; cursor: pointer;
+      transition: all 0.4s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold); color: var(--gold);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%); z-index: 3;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0;
+    }
+    .hero-scroll span {
+      font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gray);
+    }
+    .scroll-line { width: 1px; height: 50px; background: rgba(201,168,76,0.3); position: relative; overflow: hidden; }
+    .scroll-line::after {
+      content: ''; position: absolute; top: -100%; left: 0;
+      width: 100%; height: 100%; background: var(--gold);
+      animation: scrollDown 2s infinite;
+    }
+    @keyframes scrollDown { 0% { top: -100%; } 100% { top: 100%; } }
+
+    /* ===== SECTIONS BASE ===== */
+    section { padding: 120px 60px; position: relative; }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px; display: flex;
+      align-items: center; gap: 12px;
+    }
+    .section-label::before {
+      content: ''; width: 40px; height: 1px; background: var(--gold);
+    }
+    .section-title {
+      font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 600; margin-bottom: 20px; line-height: 1.2;
+    }
+    .section-desc {
+      color: var(--gray); max-width: 560px; line-height: 1.8;
+      font-size: 0.95rem; font-weight: 300;
+    }
+    .section-header { margin-bottom: 64px; }
+
+    /* ===== WHY CHOOSE US ===== */
+    .why-section { background: var(--dark-blue); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+      padding: 44px 32px; position: relative; overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    .why-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 100%; height: 2px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    .why-card:hover::before { transform: scaleX(1); }
+    .why-card:hover {
+      background: rgba(201,168,76,0.03);
+      border-color: rgba(201,168,76,0.15);
+      transform: translateY(-4px);
+    }
+    .why-icon {
+      width: 52px; height: 52px; margin-bottom: 24px;
+      color: var(--gold); transition: transform 0.4s ease;
+    }
+    .why-card:hover .why-icon { transform: scale(1.1); }
+    .why-card h3 {
+      font-family: var(--font-display); font-size: 1.2rem;
+      margin-bottom: 14px; font-weight: 500;
+    }
+    .why-card p { color: var(--gray); font-size: 0.88rem; line-height: 1.7; font-weight: 300; }
+
+    /* ===== ABOUT ===== */
+    .about-section { background: var(--dark); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .about-image { position: relative; }
+    .about-image img {
+      width: 100%; height: 500px; object-fit: cover;
+      filter: brightness(0.9);
+    }
+    .about-image-frame {
+      position: absolute; top: -16px; left: -16px;
+      right: 16px; bottom: 16px;
+      border: 1px solid rgba(201,168,76,0.3);
+      pointer-events: none;
+    }
+    .about-stats-box {
+      position: absolute; bottom: -30px; right: -30px;
+      background: var(--gold); padding: 28px 36px;
+      text-align: center;
+    }
+    .about-stats-box .num {
+      font-family: var(--font-display); font-size: 2.6rem;
+      color: var(--dark); font-weight: 700;
+    }
+    .about-stats-box .label {
+      font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--dark); opacity: 0.8;
+    }
+    .about-text h2 {
+      font-family: var(--font-display); font-size: clamp(2rem, 3vw, 2.8rem);
+      margin-bottom: 24px; line-height: 1.2;
+    }
+    .about-text h2 .gold { color: var(--gold); }
+    .about-text p {
+      color: var(--gray); line-height: 1.8; margin-bottom: 18px;
+      font-size: 0.95rem; font-weight: 300;
+    }
+    .about-features {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin-top: 32px;
+    }
+    .about-feature {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.88rem; color: var(--light-gray);
+    }
+    .about-feature svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
+
+    /* ===== PROPERTIES ===== */
+    .properties-section { background: var(--dark-blue); }
+    .filter-bar {
+      display: flex; gap: 12px; margin-bottom: 40px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 10px 24px; border: 1px solid rgba(255,255,255,0.1);
+      background: none; color: var(--light-gray); font-size: 0.82rem;
+      letter-spacing: 1px; cursor: pointer; font-family: var(--font-body);
+      transition: all 0.3s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--gold); color: var(--gold);
+      background: rgba(201,168,76,0.05);
+    }
+    .properties-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .property-card {
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden; transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    .property-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,168,76,0.2);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .property-img {
+      position: relative; height: 260px; overflow: hidden;
+    }
+    .property-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .property-card:hover .property-img img { transform: scale(1.08); }
+    .property-badge {
+      position: absolute; top: 16px; left: 16px;
+      padding: 6px 14px; background: var(--gold);
+      color: var(--dark); font-size: 0.7rem; letter-spacing: 1.5px;
+      text-transform: uppercase; font-weight: 600;
+    }
+    .property-fav {
+      position: absolute; top: 16px; right: 16px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(0,0,0,0.4); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      border: none; cursor: pointer; transition: all 0.3s ease;
+    }
+    .property-fav svg { width: 16px; height: 16px; color: var(--white); }
+    .property-fav:hover { background: var(--gold); }
+    .property-fav:hover svg { color: var(--dark); }
+    .property-info { padding: 28px; }
+    .property-price {
+      font-family: var(--font-display); font-size: 1.5rem;
+      color: var(--gold); margin-bottom: 8px; font-weight: 600;
+    }
+    .property-name {
+      font-size: 1.05rem; font-weight: 500; margin-bottom: 8px;
+    }
+    .property-location {
+      color: var(--gray); font-size: 0.85rem; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .property-location svg { width: 14px; height: 14px; color: var(--gold); }
+    .property-meta {
+      display: flex; gap: 20px; padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .property-meta-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; color: var(--gray);
+    }
+    .property-meta-item svg { width: 16px; height: 16px; color: var(--gold); opacity: 0.7; }
+
+    /* ===== SERVICES ===== */
+    .services-section { background: var(--dark); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .service-card {
+      padding: 48px 36px; border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.01);
+      transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
+      position: relative; overflow: hidden;
+    }
+    .service-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 0; background: linear-gradient(to top, rgba(201,168,76,0.05), transparent);
+      transition: height 0.5s ease;
+    }
+    .service-card:hover::after { height: 100%; }
+    .service-card:hover { border-color: rgba(201,168,76,0.15); transform: translateY(-4px); }
+    .service-num {
+      font-family: var(--font-display); font-size: 3rem;
+      color: rgba(201,168,76,0.1); font-weight: 700;
+      position: absolute; top: 20px; right: 24px;
+    }
+    .service-lottie { width: 60px; height: 60px; margin-bottom: 24px; position: relative; z-index: 1; }
+    .service-card h3 {
+      font-family: var(--font-display); font-size: 1.25rem;
+      margin-bottom: 14px; position: relative; z-index: 1;
+    }
+    .service-card p {
+      color: var(--gray); font-size: 0.88rem; line-height: 1.7;
+      position: relative; z-index: 1; font-weight: 300;
+    }
+
+    /* ===== STATS ===== */
+    .stats-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--dark) 100%);
+      padding: 80px 60px; position: relative; overflow: hidden;
+    }
+    .stats-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 40px; position: relative; z-index: 1;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: var(--font-display); font-size: clamp(2.5rem, 4vw, 3.5rem);
+      color: var(--gold); font-weight: 700; margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 0.82rem; color: var(--gray); letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .stat-divider {
+      width: 40px; height: 1px; background: rgba(201,168,76,0.3);
+      margin: 12px auto 0;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-section { background: var(--dark-blue); }
+    .testimonial-card {
+      padding: 48px; border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.02); max-width: 680px;
+      margin: 0 auto;
+    }
+    .testimonial-stars { display: flex; gap: 4px; margin-bottom: 24px; }
+    .testimonial-stars svg { width: 18px; height: 18px; color: var(--gold); }
+    .testimonial-text {
+      font-family: var(--font-elegant); font-size: 1.35rem;
+      line-height: 1.8; color: var(--light-gray); margin-bottom: 32px;
+      font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 16px; }
+    .testimonial-avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      object-fit: cover; border: 2px solid rgba(201,168,76,0.3);
+    }
+    .testimonial-name { font-weight: 500; font-size: 0.95rem; }
+    .testimonial-role { color: var(--gold); font-size: 0.8rem; letter-spacing: 1px; }
+    .swiper-testimonials { padding-bottom: 60px !important; }
+    .swiper-testimonials .swiper-pagination-bullet {
+      background: var(--gray); opacity: 0.5; width: 8px; height: 8px;
+    }
+    .swiper-testimonials .swiper-pagination-bullet-active {
+      background: var(--gold); opacity: 1; width: 24px; border-radius: 4px;
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--navy) 100%);
+      text-align: center; padding: 140px 60px; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    }
+    .cta-section .section-label { justify-content: center; }
+    .cta-title {
+      font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.4rem);
+      max-width: 700px; margin: 0 auto 20px; line-height: 1.2;
+    }
+    .cta-title .gold { color: var(--gold); }
+    .cta-desc {
+      color: var(--gray); max-width: 500px; margin: 0 auto 40px;
+      line-height: 1.8; font-weight: 300;
+    }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 80px 60px 32px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px; margin-bottom: 60px;
+    }
+    .footer-brand p {
+      color: var(--gray); font-size: 0.88rem; line-height: 1.8;
+      margin-top: 16px; font-weight: 300;
+    }
+    .footer h4 {
+      font-family: var(--font-display); font-size: 1rem;
+      margin-bottom: 20px; color: var(--gold);
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a {
+      color: var(--gray); text-decoration: none; font-size: 0.88rem;
+      transition: color 0.3s ease;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p { color: var(--gray); font-size: 0.82rem; }
+    .footer-socials { display: flex; gap: 16px; }
+    .footer-socials a {
+      width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gray); transition: all 0.3s ease; text-decoration: none;
+    }
+    .footer-socials a:hover {
+      border-color: var(--gold); color: var(--gold);
+    }
+    .footer-socials a svg { width: 18px; height: 18px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      section { padding: 80px 32px; }
+      .navbar { padding: 16px 32px; }
+      .navbar.scrolled { padding: 12px 32px; }
+      .hero-content { padding: 0 32px; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 40px; }
+      .properties-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 64px 20px; }
+      .navbar { padding: 14px 20px; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+      .hero-content { padding: 0 20px; }
+      .hero-btns { flex-direction: column; }
+      .why-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-image-frame { display: none; }
+      .about-stats-box { right: 16px; bottom: -20px; }
+      .properties-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stats-section { padding: 60px 20px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .cta-section { padding: 80px 20px; }
+      .cta-btns { flex-direction: column; align-items: center; }
+      .custom-cursor { display: none; }
+      .filter-bar { justify-content: center; }
+    }
+
+    /* ===== REVEAL CLASSES ===== */
+    .reveal { opacity: 0; transform: translateY(40px); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); }
+    .reveal-right { opacity: 0; transform: translateX(40px); }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-logo">PRESTIGE</div>
+    <div class="loader-bar-track"><div class="loader-bar"></div></div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="cursor"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">PRESTIGE <span>ESTATES</span></a>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#properties">Properties</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Contact Us</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#hero" onclick="closeMobile()">Home</a>
+    <a href="#why" onclick="closeMobile()">Why Us</a>
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#properties" onclick="closeMobile()">Properties</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#testimonials" onclick="closeMobile()">Testimonials</a>
+    <a href="#cta" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80" alt="Luxury Estate" loading="eager">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Premium Real Estate Since 2005
+      </div>
+      <h1 class="hero-title">
+        <span class="line"><span class="line-inner">Invest in</span></span>
+        <span class="line"><span class="line-inner"><span class="gold">Extraordinary</span></span></span>
+        <span class="line"><span class="line-inner">Living Spaces</span></span>
+      </h1>
+      <p class="hero-sub">Discover curated luxury properties that define elegance. Where architectural mastery meets unparalleled investment opportunities.</p>
+      <div class="hero-btns">
+        <a href="#properties" class="btn-primary"><span>Explore Properties</span></a>
+        <a href="#about" class="btn-secondary">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="why-section" id="why">
+    <div class="section-header">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title reveal">Excellence in Every<br><span style="color:var(--gold)">Detail</span></h2>
+      <p class="section-desc reveal">We deliver exceptional real estate experiences backed by decades of expertise, market intelligence, and an unwavering commitment to our clients.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <svg class="why-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M26 4L4 20v28h16V34h12v14h16V20L26 4z"/>
+          <path d="M20 24h12M26 18v12" stroke-opacity="0.5"/>
+        </svg>
+        <h3>Exclusive Portfolio</h3>
+        <p>Access to off-market listings and premium properties handpicked by our expert curators for discerning buyers.</p>
+      </div>
+      <div class="why-card reveal">
+        <svg class="why-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="26" cy="26" r="20"/>
+          <path d="M26 14v12l8 8"/>
+          <circle cx="26" cy="26" r="3" fill="currentColor"/>
+        </svg>
+        <h3>20+ Years Experience</h3>
+        <p>Two decades of market expertise ensuring informed decisions and maximized returns on every investment.</p>
+      </div>
+      <div class="why-card reveal">
+        <svg class="why-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 44l12-16 8 8 16-24"/>
+          <circle cx="44" cy="12" r="4" fill="currentColor" opacity="0.3"/>
+          <path d="M4 44h44"/>
+        </svg>
+        <h3>Market Intelligence</h3>
+        <p>Data-driven insights and proprietary analytics that give our clients a decisive competitive advantage.</p>
+      </div>
+      <div class="why-card reveal">
+        <svg class="why-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M26 4l6 12h14l-10 10 4 14-14-8-14 8 4-14L6 16h14z"/>
+        </svg>
+        <h3>White-Glove Service</h3>
+        <p>Personalized concierge-level service from first consultation through closing and beyond your investment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about-section" id="about">
+    <div class="about-grid">
+      <div class="about-image reveal-left">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Luxury Interior">
+        <div class="about-image-frame"></div>
+        <div class="about-stats-box">
+          <div class="num">2.4B</div>
+          <div class="label">Property Sold</div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <div class="section-label">About Prestige</div>
+        <h2>Building Trust Through <span class="gold">Exceptional</span> Service</h2>
+        <p>Since 2005, Prestige Estates has been the trusted partner for high-net-worth individuals seeking premium real estate investments across the globe.</p>
+        <p>Our team of seasoned professionals combines local expertise with global reach to deliver unmatched results in luxury real estate.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            Licensed & Certified
+          </div>
+          <div class="about-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            Global Network
+          </div>
+          <div class="about-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            Award Winning
+          </div>
+          <div class="about-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            24/7 Support
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPERTIES SECTION (Vue.js) -->
+  <section class="properties-section" id="properties">
+    <div id="propertiesApp">
+      <div class="section-header">
+        <div class="section-label">Featured Properties</div>
+        <h2 class="section-title reveal">Curated <span style="color:var(--gold)">Luxury</span> Listings</h2>
+        <p class="section-desc reveal">Each property in our portfolio has been carefully selected to meet the highest standards of luxury, location, and investment potential.</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn" :class="{active: activeFilter==='all'}" @click="setFilter('all')">All</button>
+        <button class="filter-btn" :class="{active: activeFilter==='villa'}" @click="setFilter('villa')">Villas</button>
+        <button class="filter-btn" :class="{active: activeFilter==='penthouse'}" @click="setFilter('penthouse')">Penthouses</button>
+        <button class="filter-btn" :class="{active: activeFilter==='mansion'}" @click="setFilter('mansion')">Mansions</button>
+        <button class="filter-btn" :class="{active: activeFilter==='apartment'}" @click="setFilter('apartment')">Apartments</button>
+      </div>
+      <div class="properties-grid">
+        <div class="property-card reveal" v-for="prop in filteredProperties" :key="prop.id">
+          <div class="property-img">
+            <img :src="prop.image" :alt="prop.name" loading="lazy">
+            <span class="property-badge">{{ prop.badge }}</span>
+            <button class="property-fav" @click="prop.fav=!prop.fav">
+              <svg viewBox="0 0 24 24" :fill="prop.fav ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="property-info">
+            <div class="property-price">{{ prop.price }}</div>
+            <div class="property-name">{{ prop.name }}</div>
+            <div class="property-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              {{ prop.location }}
+            </div>
+            <div class="property-meta">
+              <div class="property-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                {{ prop.beds }} Beds
+              </div>
+              <div class="property-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6z"/><path d="M4 12V6a2 2 0 0 1 2-2h2v8"/><circle cx="14" cy="8" r="2"/></svg>
+                {{ prop.baths }} Baths
+              </div>
+              <div class="property-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+                {{ prop.sqft }} sqft
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="services-section" id="services">
+    <div class="section-header">
+      <div class="section-label">Our Services</div>
+      <h2 class="section-title reveal">Comprehensive <span style="color:var(--gold)">Solutions</span></h2>
+      <p class="section-desc reveal">From acquisition to management, we provide end-to-end real estate services tailored to your unique needs.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-num">01</span>
+        <div class="service-lottie" id="lottie1">
+          <svg viewBox="0 0 60 60" fill="none" stroke="var(--gold)" stroke-width="1.5" width="60" height="60">
+            <rect x="8" y="16" width="44" height="36" rx="2"/><path d="M8 28h44"/><path d="M20 16V8h20v8"/>
+            <circle cx="30" cy="38" r="6"/><path d="M30 35v6M27 38h6"/>
+          </svg>
+        </div>
+        <h3>Property Acquisition</h3>
+        <p>Expert guidance through the entire acquisition process, from property search to closing the deal with confidence.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">02</span>
+        <div class="service-lottie" id="lottie2">
+          <svg viewBox="0 0 60 60" fill="none" stroke="var(--gold)" stroke-width="1.5" width="60" height="60">
+            <path d="M30 6L6 24v30h18V38h12v16h18V24L30 6z"/>
+            <path d="M24 28h12"/><path d="M30 22v12"/>
+          </svg>
+        </div>
+        <h3>Property Management</h3>
+        <p>Comprehensive management services that protect your investment and maximize returns effortlessly.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">03</span>
+        <div class="service-lottie" id="lottie3">
+          <svg viewBox="0 0 60 60" fill="none" stroke="var(--gold)" stroke-width="1.5" width="60" height="60">
+            <circle cx="30" cy="30" r="22"/><path d="M30 14v16l10 10"/>
+            <circle cx="30" cy="30" r="4" fill="var(--gold)" opacity="0.2"/>
+            <path d="M14 30h4M42 30h4M30 14v4M30 42v4" stroke-opacity="0.4"/>
+          </svg>
+        </div>
+        <h3>Investment Advisory</h3>
+        <p>Strategic investment planning and market analysis to help you build and diversify your real estate portfolio.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">04</span>
+        <div class="service-lottie" id="lottie4">
+          <svg viewBox="0 0 60 60" fill="none" stroke="var(--gold)" stroke-width="1.5" width="60" height="60">
+            <path d="M10 50l14-20 10 12 16-28"/>
+            <circle cx="50" cy="14" r="4" fill="var(--gold)" opacity="0.3"/>
+            <path d="M6 50h48" stroke-opacity="0.5"/>
+            <path d="M10 42h6M22 36h6M34 30h6" stroke-opacity="0.3"/>
+          </svg>
+        </div>
+        <h3>Market Analysis</h3>
+        <p>In-depth market research and data analytics providing actionable insights for informed decision-making.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">05</span>
+        <div class="service-lottie" id="lottie5">
+          <svg viewBox="0 0 60 60" fill="none" stroke="var(--gold)" stroke-width="1.5" width="60" height="60">
+            <rect x="8" y="8" width="44" height="44" rx="4"/>
+            <path d="M8 20h44"/><path d="M20 8v12"/><path d="M40 8v12"/>
+            <rect x="16" y="28" width="8" height="8" rx="1" fill="var(--gold)" opacity="0.2"/>
+            <rect x="28" y="28" width="8" height="8" rx="1" fill="var(--gold)" opacity="0.15"/>
+            <rect x="16" y="40" width="8" height="8" rx="1" fill="var(--gold)" opacity="0.1"/>
+          </svg>
+        </div>
+        <h3>Interior Design</h3>
+        <p>Bespoke interior design services that transform spaces into luxurious sanctuaries tailored to your lifestyle.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">06</span>
+        <div class="service-lottie" id="lottie6">
+          <svg viewBox="0 0 60 60" fill="none" stroke="var(--gold)" stroke-width="1.5" width="60" height="60">
+            <path d="M30 6C16.8 6 6 16.8 6 30s10.8 24 24 24 24-10.8 24-24S43.2 6 30 6z"/>
+            <path d="M6 30h48M30 6c6 6.6 9.6 15 9.6 24S36 48.6 30 54M30 6c-6 6.6-9.6 15-9.6 24S24 48.6 30 54"/>
+            <path d="M10 18h40M10 42h40" stroke-opacity="0.4"/>
+          </svg>
+        </div>
+        <h3>Global Relocation</h3>
+        <p>Seamless international relocation support, connecting you with premium properties across the world.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section class="stats-section" id="stats">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number"><span class="counter" data-target="2400">0</span>+</div>
+        <div class="stat-label">Properties Sold</div>
+        <div class="stat-divider"></div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number">$<span class="counter" data-target="4">0</span>.2B</div>
+        <div class="stat-label">Total Revenue</div>
+        <div class="stat-divider"></div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number"><span class="counter" data-target="98">0</span>%</div>
+        <div class="stat-label">Client Satisfaction</div>
+        <div class="stat-divider"></div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number"><span class="counter" data-target="35">0</span>+</div>
+        <div class="stat-label">Cities Worldwide</div>
+        <div class="stat-divider"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="section-header" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Client Stories</div>
+      <h2 class="section-title reveal">What Our Clients <span style="color:var(--gold)">Say</span></h2>
+      <p class="section-desc reveal" style="margin:0 auto;">Hear from those who have trusted us with their most important investment decisions.</p>
+    </div>
+    <div class="swiper swiper-testimonials">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="testimonial-text">"Prestige Estates transformed our vision into reality. Their attention to detail and market expertise is unmatched. We found our dream penthouse within weeks, and the entire process was seamless."</p>
+            <div class="testimonial-author">
+              <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="James Richardson">
+              <div>
+                <div class="testimonial-name">James Richardson</div>
+                <div class="testimonial-role">CEO, Richardson Capital</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="testimonial-text">"The level of professionalism and personal care we received was extraordinary. They understood exactly what we were looking for and delivered beyond our wildest expectations."</p>
+            <div class="testimonial-author">
+              <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Sarah Mitchell">
+              <div>
+                <div class="testimonial-name">Sarah Mitchell</div>
+                <div class="testimonial-role">Founder, Mitchell Ventures</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="testimonial-text">"Investing through Prestige was the best decision I made. My portfolio has grown significantly, and their ongoing management ensures my properties are always performing at peak value."</p>
+            <div class="testimonial-author">
+              <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Michael Torres">
+              <div>
+                <div class="testimonial-name">Michael Torres</div>
+                <div class="testimonial-role">Investment Director</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section" id="cta">
+    <div class="section-label">Get Started</div>
+    <h2 class="cta-title reveal">Ready to Find Your <span class="gold">Perfect</span> Investment?</h2>
+    <p class="cta-desc reveal">Schedule a private consultation with our experts and discover properties that match your vision and investment goals.</p>
+    <div class="cta-btns reveal">
+      <a href="#" class="btn-primary"><span>Schedule Consultation</span></a>
+      <a href="#" class="btn-secondary">Call +1 (800) 555-0199</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="font-size:1.4rem;">PRESTIGE <span>ESTATES</span></a>
+        <p>Redefining luxury real estate since 2005. We connect discerning buyers with extraordinary properties across the globe.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#properties">Properties</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="#">Property Acquisition</a></li>
+          <li><a href="#">Property Management</a></li>
+          <li><a href="#">Investment Advisory</a></li>
+          <li><a href="#">Market Analysis</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="#">info@prestigestates.com</a></li>
+          <li><a href="#">+1 (800) 555-0199</a></li>
+          <li><a href="#">500 Park Avenue, NY 10022</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Prestige Estates. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l11.733 16H20L8.267 4H4z"/><path d="M4 20l6.768-8M20 4l-6.768 8"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== LENIS SMOOTH SCROLL =====
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+    // Sync Lenis with GSAP ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    // ===== LOADER =====
+    window.addEventListener('load', () => {
+      const tl = gsap.timeline();
+      tl.to('.loader-logo', { opacity: 1, duration: 0.6, ease: 'power2.out' })
+        .to('.loader-bar', { width: '100%', duration: 1.2, ease: 'power2.inOut' }, '-=0.3')
+        .to('#loader', { yPercent: -100, duration: 0.8, ease: 'power3.inOut', delay: 0.2 })
+        .set('#loader', { display: 'none' })
+        .call(() => { initHero(); initScrollAnimations(); });
+    });
+
+    // ===== CUSTOM CURSOR =====
+    const cursor = document.getElementById('cursor');
+    let cursorX = 0, cursorY = 0, clientX = 0, clientY = 0;
+    document.addEventListener('mousemove', (e) => { clientX = e.clientX; clientY = e.clientY; });
+    function updateCursor() {
+      cursorX += (clientX - cursorX) * 0.15;
+      cursorY += (clientY - cursorY) * 0.15;
+      cursor.style.left = cursorX - 10 + 'px';
+      cursor.style.top = cursorY - 10 + 'px';
+      requestAnimationFrame(updateCursor);
+    }
+    updateCursor();
+    document.querySelectorAll('a, button, .property-card, .why-card, .service-card').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+
+    // ===== NAVBAR =====
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 80) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    // ===== MOBILE MENU =====
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    });
+    function closeMobile() {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // ===== HERO ANIMATION =====
+    function initHero() {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      // Parallax on hero image
+      gsap.to('.hero-bg img', {
+        scale: 1,
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        }
+      });
+      tl.to('.hero-title .line-inner', {
+        y: 0, duration: 1.2, stagger: 0.15
+      })
+      .to('.hero-badge', { opacity: 1, y: 0, duration: 0.8 }, '-=0.8')
+      .to('.hero-sub', { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
+      .to('.hero-btns', { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
+      .to('.hero-scroll', { opacity: 1, duration: 0.8 }, '-=0.3');
+
+      // Particles
+      createParticles();
+    }
+
+    function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.classList.add('particle');
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = Math.random() * 100 + '%';
+        container.appendChild(p);
+        gsap.to(p, {
+          opacity: Math.random() * 0.5 + 0.1,
+          duration: Math.random() * 3 + 2,
+          repeat: -1,
+          yoyo: true,
+          delay: Math.random() * 3,
+        });
+        gsap.to(p, {
+          y: -60 - Math.random() * 80,
+          x: (Math.random() - 0.5) * 60,
+          duration: Math.random() * 8 + 6,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      }
+    }
+
+    // ===== SCROLL ANIMATIONS =====
+    function initScrollAnimations() {
+      // Reveal animations
+      gsap.utils.toArray('.reveal').forEach(el => {
+        gsap.to(el, {
+          opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          }
+        });
+      });
+
+      gsap.utils.toArray('.reveal-left').forEach(el => {
+        gsap.to(el, {
+          opacity: 1, x: 0, duration: 1, ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 80%',
+            toggleActions: 'play none none none',
+          }
+        });
+      });
+
+      gsap.utils.toArray('.reveal-right').forEach(el => {
+        gsap.to(el, {
+          opacity: 1, x: 0, duration: 1, ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 80%',
+            toggleActions: 'play none none none',
+          }
+        });
+      });
+
+      // Counter Animation
+      gsap.utils.toArray('.counter').forEach(counter => {
+        const target = parseInt(counter.dataset.target);
+        gsap.fromTo(counter, { innerText: 0 }, {
+          innerText: target,
+          duration: 2.5,
+          ease: 'power2.out',
+          snap: { innerText: 1 },
+          scrollTrigger: {
+            trigger: counter,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          }
+        });
+      });
+
+      // Parallax for about image
+      gsap.to('.about-image img', {
+        y: -30,
+        scrollTrigger: {
+          trigger: '.about-section',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1,
+        }
+      });
+
+      // Service cards staggered
+      gsap.utils.toArray('.service-card').forEach((card, i) => {
+        gsap.to(card, {
+          opacity: 1, y: 0, duration: 0.8,
+          delay: i * 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+          }
+        });
+      });
+
+      // Why cards staggered
+      gsap.utils.toArray('.why-card').forEach((card, i) => {
+        gsap.to(card, {
+          opacity: 1, y: 0, duration: 0.8,
+          delay: i * 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+          }
+        });
+      });
+    }
+
+    // ===== SWIPER TESTIMONIALS =====
+    const testimonialSwiper = new Swiper('.swiper-testimonials', {
+      slidesPerView: 1,
+      spaceBetween: 30,
+      loop: true,
+      autoplay: { delay: 5000, disableOnInteraction: false },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+    });
+
+    // ===== VUE.JS PROPERTIES APP =====
+    const { createApp, ref, computed } = Vue;
+    createApp({
+      setup() {
+        const activeFilter = ref('all');
+        const properties = ref([
+          {
+            id: 1, name: 'The Belvedere Residence', price: '$4,250,000',
+            location: 'Beverly Hills, California', beds: 5, baths: 6, sqft: '8,200',
+            type: 'villa', badge: 'Featured', fav: false,
+            image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80'
+          },
+          {
+            id: 2, name: 'Skyline Penthouse Suite', price: '$3,800,000',
+            location: 'Manhattan, New York', beds: 4, baths: 4, sqft: '5,600',
+            type: 'penthouse', badge: 'New', fav: false,
+            image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80'
+          },
+          {
+            id: 3, name: 'Oceanfront Estate', price: '$8,900,000',
+            location: 'Malibu, California', beds: 7, baths: 9, sqft: '12,400',
+            type: 'mansion', badge: 'Exclusive', fav: false,
+            image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80'
+          },
+          {
+            id: 4, name: 'The Azure Tower Suite', price: '$2,150,000',
+            location: 'Miami Beach, Florida', beds: 3, baths: 3, sqft: '3,800',
+            type: 'apartment', badge: 'Hot Deal', fav: false,
+            image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80'
+          },
+          {
+            id: 5, name: 'Villa Serenata', price: '$5,600,000',
+            location: 'Palm Beach, Florida', beds: 6, baths: 7, sqft: '9,800',
+            type: 'villa', badge: 'Premium', fav: false,
+            image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80'
+          },
+          {
+            id: 6, name: 'Crown Heights Penthouse', price: '$6,300,000',
+            location: 'Chicago, Illinois', beds: 4, baths: 5, sqft: '6,200',
+            type: 'penthouse', badge: 'New Listing', fav: false,
+            image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80'
+          }
+        ]);
+
+        const filteredProperties = computed(() => {
+          if (activeFilter.value === 'all') return properties.value;
+          return properties.value.filter(p => p.type === activeFilter.value);
+        });
+
+        function setFilter(filter) {
+          activeFilter.value = filter;
+          // Re-trigger reveal animations for visible cards after filter
+          setTimeout(() => {
+            ScrollTrigger.refresh();
+          }, 100);
+        }
+
+        return { activeFilter, filteredProperties, setFilter };
+      }
+    }).mount('#propertiesApp');
+
+    // ===== SMOOTH SCROLL FOR ANCHORS =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          lenis.scrollTo(target, { offset: -80, duration: 1.5 });
+        }
+      });
+    });
+
+    // ===== ANIMATED SVG ICONS (micro-interactions) =====
+    // Animate service SVGs on hover
+    document.querySelectorAll('.service-card').forEach(card => {
+      const svg = card.querySelector('svg');
+      if (!svg) return;
+      card.addEventListener('mouseenter', () => {
+        gsap.fromTo(svg, { rotate: 0, scale: 1 }, { rotate: 5, scale: 1.1, duration: 0.4, ease: 'power2.out' });
+      });
+      card.addEventListener('mouseleave', () => {
+        gsap.to(svg, { rotate: 0, scale: 1, duration: 0.4, ease: 'power2.out' });
+      });
+    });
+
+    // ===== LOTTIE-LIKE ANIMATED ELEMENTS =====
+    // Since we use inline SVGs as performant alternatives to Lottie JSONs,
+    // we animate them with GSAP for similar effect
+    gsap.utils.toArray('.service-lottie svg').forEach(svg => {
+      const paths = svg.querySelectorAll('path, circle, rect, line, polyline, polygon');
+      gsap.set(paths, { strokeDasharray: function() { return this.getTotalLength ? this.getTotalLength() : 0; } });
+
+      ScrollTrigger.create({
+        trigger: svg,
+        start: 'top 85%',
+        onEnter: () => {
+          paths.forEach((path, i) => {
+            if (path.getTotalLength) {
+              const len = path.getTotalLength();
+              gsap.fromTo(path,
+                { strokeDashoffset: len },
+                { strokeDashoffset: 0, duration: 1.5, delay: i * 0.1, ease: 'power2.out' }
+              );
+            }
+          });
+        },
+        once: true
+      });
+    });
+
+  </script>
+</body>
+</html>
